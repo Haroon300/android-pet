@@ -158,6 +158,11 @@ final class PetEngine {
         float off = 0;
         if (act == HOP) off = (float) Math.sin(Math.min(1f, actT / actDur) * Math.PI) * 0.45f * H;
         else if (act == LAUGH || act == DANCE) off = Math.abs((float) Math.sin(actT * 9)) * 0.05f * H;
+        if (sp > 0) {   // per-frame bounce so the single-leg run cycle reads as running
+            int gf = (int) ((((stride % 1f) + 1f) % 1f) * 4f);
+            float[] gb = act == RUN ? new float[]{0f, 0.015f, -0.07f, 0.005f} : new float[]{0f, 0.01f, -0.01f, 0.005f};
+            off += -gb[gf] * H;
+        }
         place(off);
         if (sp > 0) {
             float rad = (float) Math.toRadians(theta);
