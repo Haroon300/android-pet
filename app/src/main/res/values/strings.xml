@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Desktop Pet Bot</string>
+    <string name="a11y_desc">Pet ko home screen ke icons aur text boxes ki jagah dikhata hai taake wo un par baith/chadh sake. Aap ka text kabhi read ya save nahi hota, sirf box ki position use hoti hai.</string>
+</resources>
